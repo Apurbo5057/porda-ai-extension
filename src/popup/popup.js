@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     document.getElementById('initially-img-blur').addEventListener('input', saveCheckboxStates);
     document.getElementById('block-all-image').addEventListener('input', saveCheckboxStates);
+    document.getElementById('show-unblur-button').addEventListener('change', saveCheckboxStates);
 
 
 
@@ -95,6 +96,7 @@ function saveCheckboxStates() {
 
     const isInitiallyImgBlur = document.getElementById('initially-img-blur').checked;
     const isBlockAllImage = document.getElementById('block-all-image').checked;
+    const showUnblurButton = document.getElementById('show-unblur-button').checked;
 
 
 
@@ -146,6 +148,7 @@ function saveCheckboxStates() {
 
         isInitiallyImgBlur:isInitiallyImgBlur,
         isBlockAllImage:isBlockAllImage,
+        showUnblurButton: showUnblurButton,
 
 
         targetClasses: targetClasses,
@@ -201,6 +204,7 @@ function loadCheckboxStates() {
         
         document.getElementById('initially-img-blur').checked = loadedSettings.isInitiallyImgBlur;
         document.getElementById('block-all-image').checked = loadedSettings.isBlockAllImage;
+        document.getElementById('show-unblur-button').checked = loadedSettings.showUnblurButton !== false;
 
 
 
@@ -384,6 +388,7 @@ function getDefaultSettings() {
 
         isInitiallyImgBlur: true,
         isBlockAllImage:false,
+        showUnblurButton: true,
 
 
         targetClasses: [1],

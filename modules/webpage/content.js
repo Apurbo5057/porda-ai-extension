@@ -18,6 +18,7 @@ import {
   getscriptsTabid,
   checkIfTabIsActive
 } from "./mediaMutation";
+import { setUnblurButtonEnabled, shouldShowUnblurButton } from "./unblur-toggle.js";
 
 const getSenderTabId = () => {
   return new Promise((resolve, reject) => {
@@ -57,6 +58,7 @@ async function runCommon() {
         settingsUpdateListner();
         getscriptsTabid(tabid, isSiteFacebook);
         runObserving();
+        setUnblurButtonEnabled(shouldShowUnblurButton(settings));
 
       }
     }).catch(error => {
